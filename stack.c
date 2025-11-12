@@ -140,6 +140,7 @@ error_code_type pop (Stack_info *stack, elem_type *element) {
 
     if (cur_size - 1 < stack->data_len / 2) {
 
+        cur_size = (cur_size > 1) ? cur_size : 2; 
         reallocate_memory (stack, cur_size - 1);
         stack->data_len = cur_size - 1;
     }
